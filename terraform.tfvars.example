@@ -1,1 +1,22 @@
 db_password = "your-strong-password"
+
+# Add your current public IP and VPN egress IPs as /32 CIDRs.
+ssh_allowed_cidr_blocks = [
+  "203.0.113.10/32",
+]
+
+ec2_key_pair_name = "your-existing-key-pair-name"
+
+route53_api_zone_id = "Z0123456789ABCDEFG"
+api_domain_name     = "devapi.example.com"
+api_upstream_port   = 3000
+
+ecr_repository_name        = "tf-test-api"
+ecr_image_retention_count  = 10
+api_image_tag              = "api-dev"
+
+codecommit_repository_name = "tf-test-monorepo"
+codecommit_branch_name     = "main"
+codebuild_project_name     = "dev-api-build-deploy"
+codepipeline_name          = "dev-api-pipeline"
+api_image_tag              = "api-dev"

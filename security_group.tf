@@ -19,11 +19,10 @@ resource "aws_security_group" "api_sg" {
   }
 
   ingress {
-    from_port = 22
-    to_port   = 22
-    protocol  = "tcp"
-    # [TODO] 운영 환경에서는 본인 IP 대역으로 제한하세요.
-    cidr_blocks = ["0.0.0.0/0"]
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = var.ssh_allowed_cidr_blocks
   }
 
   egress {
